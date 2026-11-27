@@ -151,7 +151,13 @@ Then the Planner writes the next handoff (M2).
 - **One chat per stage or spec.** Long chats drift.
 - **Changing the workflow itself:** edit the saved skill first, then ask Claude Code to copy it into `.claude/skills/` in the template repo and in any active project (a small `chore/` PR each).
 
-## Part D — What you approve, and where
+## Part D — Adopting the workflow in an existing project
+
+For a project that already has repos, docs, a board or milestones, don't follow Part B. Paste this into Claude Code, in the folder that holds the project's repos:
+
+> Adopt project-build-workflow in this project (chore; no feature changes). Source: `<path to your copy of project-workflow-starter>`. Follow the skill's "Adopting this workflow in an existing project" section: keep what exists and adapt, never duplicate. List what already exists (docs, IDs, board, milestones, labels, open issues, CI, uncommitted work), then show me the full plan and your choices for me before creating or changing anything.
+
+## Part E — What you approve, and where
 
 | You approve | By |
 |---|---|

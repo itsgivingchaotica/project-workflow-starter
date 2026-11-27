@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
 # Creates a GitHub Project board for the repo and links the repo to it.
+# If a board with the same title already exists for the owner, it reuses that
+# board and only links the repo (so it's safe to run once per repo).
 # Usage: bin/setup-board [owner/repo] ["Board title"]
 # Needs: gh with the "project" scope (run: gh auth refresh -s project).
 #
 # Afterwards, finish two things in the board's settings (GitHub's CLI can't set them yet):
 #   1. Edit the "Status" field options to:
-#      Inbox, Shaping, Proposed, Approved, Ready for handoff, In build, Done, Parked
+#      Inbox, Shaping, Proposed, Approved, Ready for handoff, In build, In review, Done, Parked
+#      (A board you already use can keep its own columns; it just needs
+#      "In build" and "In review" equivalents.)
 #   2. Add two views: "Design" (filter: label:idea,decision,spec,screen)
 #      and "Build" (filter: label:task,bug)
 set -euo pipefail
@@ -14,11 +18,21 @@ repo="${1:-$(gh repo view --json nameWithOwner -q .nameWithOwner)}"
 owner="${repo%%/*}"
 title="${2:-${repo#*/}}"
 
-number="$(gh project create --owner "$owner" --title "$title" --format json --jq .number)"
-echo "  ✓ Project #${number}: ${title}"
+number="$(gh project list --owner "$owner" --format json --limit 100 \
+  --jq ".projects[] | select(.title == \"${title}\") | .number" | head -1)"
 
-gh project link "$number" --owner "$owner" --repo "$repo" >/dev/null
-echo "  ✓ Linked to ${repo}"
+if [ -n "$number" ]; then
+  echo "  = Project #${number}: ${title} (exists, reusing it)"
+else
+  number="$(gh project create --owner "$owner" --title "$title" --format json --jq .number)"
+  echo "  ✓ Project #${number}: ${title}"
+fi
 
-echo "Next: set the Status options and the Design/Build views (see the top of this script)."
+if gh project link "$number" --owner "$owner" --repo "$repo" >/dev/null 2>&1; then
+  echo "  ✓ Linked to ${repo}"
+else
+  echo "  = ${repo} is already linked (or linking failed; check the board's settings)"
+fi
+
+echo "Next: check the Status options and the Design/Build views (see the top of this script)."
 echo "Board: https://github.com/users/${owner}/projects/${number} (or /orgs/${owner}/projects/${number})"

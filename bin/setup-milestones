@@ -1,25 +1,60 @@
 #!/usr/bin/env bash
-# Creates the starting milestones. Skips any that already exist.
-# Usage: bin/setup-milestones [owner/repo] ["M1 title" "M2 title" ...]
-# With no titles after the repo, creates M0, M1 and M2 with generic names;
-# rename them on GitHub once MVP_SCOPE.md is approved.
+# Creates the starting milestones, skipping any that already exist.
+# Usage: bin/setup-milestones [--no-m0] [owner/repo] ["M1 title" "M2 title" ...]
+#
+#   --no-m0   Don't add "M0 Discovery & design" (e.g. a project whose discovery
+#             happened before GitHub tracking).
+#
+# With no titles, creates M1 and M2 with generic names; rename them on GitHub
+# once MVP_SCOPE.md is approved.
+#
+# "Already exists" is decided loosely, so re-running never makes duplicates:
+#   - if a title starts with a milestone code (M0, M1, M2…), any existing
+#     milestone starting with the same code counts as a match
+#     ("M2 Plan" matches "M2 — Plan, goals, Home, coach");
+#   - otherwise titles are compared ignoring case, punctuation, "&"/"and" and spaces.
+# Matches are reported, never renamed. Rename on GitHub if you want the new title.
 set -euo pipefail
 
-repo="${1:-$(gh repo view --json nameWithOwner -q .nameWithOwner)}"
-shift || true
+add_m0=1
+if [ "${1:-}" = "--no-m0" ]; then add_m0=0; shift; fi
 
-titles=("M0 Discovery & design")
+if [ "$#" -gt 0 ] && [[ "$1" == */* ]]; then
+  repo="$1"; shift
+else
+  repo="$(gh repo view --json nameWithOwner -q .nameWithOwner)"
+fi
+
+titles=()
+[ "$add_m0" -eq 1 ] && titles+=("M0 Discovery & design")
 if [ "$#" -gt 0 ]; then
   titles+=("$@")
 else
   titles+=("M1 First milestone" "M2 Second milestone")
 fi
 
-existing="$(gh api "repos/${repo}/milestones?state=all&per_page=100" --jq '.[].title')"
+normalize() { # lowercase, drop "&"/"and", keep letters and digits only
+  tr '[:upper:]' '[:lower:]' <<<"$1" | sed -E 's/&| and / /g' | tr -cd 'a-z0-9'
+}
+code() { # leading milestone code, e.g. "m2", or empty
+  sed -nE 's/^[[:space:]]*([Mm][0-9]+)([^0-9].*)?$/\1/p' <<<"$1" | tr '[:upper:]' '[:lower:]'
+}
 
+existing=()
+while IFS= read -r line; do
+  [ -n "$line" ] && existing+=("$line")
+done < <(gh api "repos/${repo}/milestones?state=all&per_page=100" --jq '.[].title')
+
+echo "Milestones for ${repo}"
 for t in "${titles[@]}"; do
-  if grep -Fxq "$t" <<<"$existing"; then
-    echo "  = ${t} (exists)"
+  match=""
+  tcode="$(code "$t")"
+  for e in "${existing[@]+"${existing[@]}"}"; do
+    if [ -n "$tcode" ] && [ "$(code "$e")" = "$tcode" ]; then match="$e"; break; fi
+    if [ "$(normalize "$e")" = "$(normalize "$t")" ]; then match="$e"; break; fi
+  done
+  if [ -n "$match" ]; then
+    echo "  = ${t}  (exists as \"${match}\")"
   else
     gh api "repos/${repo}/milestones" -f title="$t" >/dev/null
     echo "  ✓ ${t}"

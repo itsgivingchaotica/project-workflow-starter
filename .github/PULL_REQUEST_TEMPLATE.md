@@ -26,8 +26,18 @@ Implements `<spec path §n>` · Handoff #NN step n · Closes #<task issue>
 ### Migrations
 - `name`: additive, rollback tested | none
 
+### Understanding check
+Core files above, plus 3 questions the owner should be able to answer:
+1. …
+2. …
+3. …
+
 ### How to check manually
 1. …
+
+### Screenshots (demo data only, for any PR that changes a screen)
+| Screen / state | Before | After |
+|---|---|---|
 
 ### Out of scope / follow-ups
 - … (#issue)
