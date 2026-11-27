@@ -1,7 +1,6 @@
 ---
 name: project-build-workflow
-description: Use when starting or running any software project with a planning chat and a coding agent: idea intake, ambition level, GitHub-tracked design, specs, handoffs, task IDs, PRs and progress logs.
----
+description: "Use when starting or running any software project with a planning chat and a coding agent: idea intake, ambition level, GitHub-tracked design, specs, handoffs, task IDs, PRs and progress logs."---
 
 # Project build workflow (Planner → Builder → Owner)
 
