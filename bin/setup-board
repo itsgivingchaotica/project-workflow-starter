@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Creates a GitHub Project board for the repo and links the repo to it.
+# Usage: bin/setup-board [owner/repo] ["Board title"]
+# Needs: gh with the "project" scope (run: gh auth refresh -s project).
+#
+# Afterwards, finish two things in the board's settings (GitHub's CLI can't set them yet):
+#   1. Edit the "Status" field options to:
+#      Inbox, Shaping, Proposed, Approved, Ready for handoff, In build, Done, Parked
+#   2. Add two views: "Design" (filter: label:idea,decision,spec,screen)
+#      and "Build" (filter: label:task,bug)
+set -euo pipefail
+
+repo="${1:-$(gh repo view --json nameWithOwner -q .nameWithOwner)}"
+owner="${repo%%/*}"
+title="${2:-${repo#*/}}"
+
+number="$(gh project create --owner "$owner" --title "$title" --format json --jq .number)"
+echo "  ✓ Project #${number}: ${title}"
+
+gh project link "$number" --owner "$owner" --repo "$repo" >/dev/null
+echo "  ✓ Linked to ${repo}"
+
+echo "Next: set the Status options and the Design/Build views (see the top of this script)."
+echo "Board: https://github.com/users/${owner}/projects/${number} (or /orgs/${owner}/projects/${number})"

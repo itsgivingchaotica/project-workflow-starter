@@ -1,0 +1,30 @@
+# CLAUDE.md — <PROJECT NAME>
+
+<One-line pitch.>
+
+## Your role
+
+You are the **Builder**. Follow the workflow in `.claude/skills/project-build-workflow/SKILL.md` (Phases 2–5, and the GitHub setup in "GitHub during discovery and design"). The Planner works in a Claude Project and sends you numbered handoffs in `docs/product/HANDOFF_NN.md`.
+
+## Where things are
+
+- All docs: `docs/` (product docs in `docs/product/`). Docs are the source of truth; GitHub issues and PRs are the trail.
+- Ambition level: D-001 in `docs/product/DESIGN_DECISIONS.md`.
+- Progress log: `docs/PROGRESS.md`. As-built architecture: `docs/ARCHITECTURE.md`.
+- <Other repos, if any: "Client repo: <name>; its CLAUDE.md points here.">
+
+## Ground rules
+
+- **No commits, pushes, issues, labels or PRs without my explicit OK, each time.** Show me the plan or the list first.
+- Never print, commit or log secrets. No sensitive user content in logs or issues.
+- One task = one branch = one PR that closes its `task` issue. Branches: `feature/`, `fix/`, `chore/`, `docs/`.
+- Commit messages: `TASK-ID (plain name): what it does`. Write each ID's plain name the first time it appears.
+- Where a spec and the code disagree, stop and tell me before building. Real values win over examples.
+- Migrations are additive and reversible. No data rewrites without a backup, a before/after check and my approval.
+- Deterministic code decides and calculates; AI assists. No figure shown to a user comes from a model.
+- After each task, report: what was built, deviations, test counts, the understanding check (2–3 core files, a walkthrough, 3 questions), manual test steps, and open questions.
+- `docs/ARCHITECTURE.md` describes only what's built.
+
+## Project-specific rules
+
+- <Add rules as decisions create them.>

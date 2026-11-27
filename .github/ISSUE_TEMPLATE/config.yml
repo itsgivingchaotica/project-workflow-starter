@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How this project works
+    url: https://github.com/OWNER/REPO/blob/main/GETTING_STARTED.md
+    about: The workflow behind these issue types (replace OWNER/REPO).

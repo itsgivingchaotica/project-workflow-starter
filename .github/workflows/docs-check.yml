@@ -1,0 +1,19 @@
+# Runs on every push and PR. Until there's code, this is the project's CI:
+# every doc has a status line and every relative link resolves.
+# When code arrives, add the test suite as a separate job (Phase 2, step 4).
+name: Docs check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: bin/check-docs
