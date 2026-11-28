@@ -9,6 +9,7 @@ A GitHub template repository for starting any software project with the **projec
 | Path | What it is |
 |---|---|
 | `GETTING_STARTED.md` | Step-by-step guide from an idea to your first merged PR |
+| `docs/DEV_LOOP.md` | The 12-step dev loop on one page, with a printable desk card |
 | `.claude/skills/project-build-workflow/SKILL.md` | The workflow itself, which Claude Code reads |
 | `CLAUDE.md` | Project instructions for Claude Code (fill in the name and pitch) |
 | `prompts/claude-project-instructions.md` | Text to paste into a new Claude Project's instructions |

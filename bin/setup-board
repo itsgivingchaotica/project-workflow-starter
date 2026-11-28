@@ -12,6 +12,12 @@
 #      "In build" and "In review" equivalents.)
 #   2. Add two views: "Design" (filter: label:idea,decision,spec,screen)
 #      and "Build" (filter: label:task,bug)
+#   3. Turn on Workflows (board ⋯ → Workflows). For each: Edit → pick the status →
+#      "Save and turn on workflow" (an edit isn't live until you save):
+#        Item closed → Done          Pull request merged → Done
+#        Pull request linked to issue → In review
+#        Item added to project → Inbox
+#      Leave "Auto-close issue" off: it closes issues when a card is dragged to Done.
 set -euo pipefail
 
 repo="${1:-$(gh repo view --json nameWithOwner -q .nameWithOwner)}"
@@ -34,5 +40,5 @@ else
   echo "  = ${repo} is already linked (or linking failed; check the board's settings)"
 fi
 
-echo "Next: check the Status options and the Design/Build views (see the top of this script)."
+echo "Next: Status options, the Design/Build views and the Workflows (see the top of this script)."
 echo "Board: https://github.com/users/${owner}/projects/${number} (or /orgs/${owner}/projects/${number})"

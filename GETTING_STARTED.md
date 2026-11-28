@@ -7,7 +7,7 @@ Each step says **where** you work, **what to paste**, **what you get** and **whe
 | Who | Where | Role |
 |---|---|---|
 | **You** (the Owner) | Everywhere | You approve every stage, spec, commit and merge |
-| **Planner** | A Claude Project (claude.ai) | The *what* and *why*: idea, level, brief, scope, design, specs, handoffs |
+| **Planner** | A chat **inside this project's Claude Project** (claude.ai), not any other chat | The *what* and *why*: idea, level, brief, scope, design, specs, handoffs |
 | **Builder** | Claude Code, in the repo | The *how*: GitHub setup, code, tests, PRs, progress log |
 
 The full rules are in [`.claude/skills/project-build-workflow/SKILL.md`](.claude/skills/project-build-workflow/SKILL.md). This guide only tells you what to do and in what order.
@@ -74,7 +74,9 @@ Claude Code will show you the plan first. Approve it, and it:
 
 **You:** review the PR and **merge it**. Merging a docs PR is how you approve a design stage.
 
-**Done when:** labels, milestones, board and idea issues exist, and the Idea Card PR is merged.
+**You (on GitHub):** finish the board settings the script prints: Status options, the Design and Build views, and the Workflows. Each workflow needs **Save and turn on workflow**.
+
+**Done when:** labels, milestones, board (with workflows on) and idea issues exist, and the Idea Card PR is merged.
 
 ### Step 5. Ambition level *(Claude Project, new chat)*
 > Stage 0.2 (ambition level). Here's the approved Idea Card [attach]. Recommend a level (L0–L4) using the level table, list the hard-to-reverse choices for it, and draft D-001 with options and your recommendation.
@@ -126,6 +128,8 @@ Repeat for each P-n in M1. When they're all merged, close milestone **M0**.
 Copy the handoff into `docs/product/`, then paste its **Prompt for the Builder** section into Claude Code.
 
 ### Step 13. The build loop *(Claude Code + you)*
+The whole loop on one page: [docs/DEV_LOOP.md](docs/DEV_LOOP.md) (print the PDF there for your desk).
+
 For every task, Claude Code builds it on its own branch and reports back. **Your part each time:**
 1. Read the **understanding check**: open the 2–3 core files and answer the 3 questions.
 2. Do the manual test steps (on your phone or in the browser).

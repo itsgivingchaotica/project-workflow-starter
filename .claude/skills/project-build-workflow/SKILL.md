@@ -88,7 +88,7 @@ The Planner writes Handoff #00. The Builder (Claude Code, using `gh`) creates:
    - area: `area:product`, `area:design`, `area:backend`, `area:client`, `area:infra`, `area:ai`
    - level: `level:L0` … `level:L4` (for items that only apply from a given level)
 3. **Milestones:** `M0 Discovery & design` (skip it with `--no-m0` when discovery happened before GitHub tracking), then `M1`, `M2`… from the scope. The script treats a milestone with the same code (M2…) as existing, so re-runs never duplicate.
-4. **A GitHub Project board** with a Status field: `Inbox → Shaping → Proposed → Approved → Ready for handoff → In build → In review → Done`, plus `Parked`. "In review" = PR open, waiting for the owner's check and merge. Views: "Design" (idea/decision/spec/screen) and "Build" (task/bug).
+4. **A GitHub Project board** with a Status field: `Inbox → Shaping → Proposed → Approved → Ready for handoff → In build → In review → Done`, plus `Parked`. "In review" = PR open, waiting for the owner's check and merge. Views: "Design" (idea/decision/spec/screen) and "Build" (task/bug). **Workflows** (board ⋯ → Workflows; each needs "Save and turn on workflow"): Item closed → Done, Pull request merged → Done, Pull request linked to issue → In review, Item added to project → Inbox. Leave Auto-close issue off: it closes issues when a card is dragged to Done, merged or not.
 5. **Pinned issues:** "Project status" (current stage, level, next decision) and "Constraints (C-n)".
 6. **The PR template** (Phase 3) and minimal CI (it can run only a docs check until code exists).
 
@@ -315,14 +315,14 @@ Before any feature work (GitHub setup is Handoff #00 if not done yet):
 
 For each task in the handoff's order:
 
-1. **Branch from an up-to-date `main`:** `feature/<short-name>`, `fix/<short-name>`, `chore/<short-name>`, `docs/<short-name>`. One task per branch. An unrelated problem found mid-task gets its own `fix/` branch, issue and PR, merged first. Move the task issue to "In build".
+1. **Branch from an up-to-date `main`:** `feature/<short-name>`, `fix/<short-name>`, `chore/<short-name>`, `docs/<short-name>`. One task per branch. **Every PR closes an issue, chores and docs included:** no issue yet means create one first (one per repo when a change spans repos). An unrelated problem found mid-task gets its own `fix/` branch, issue and PR, merged first. Move the task issue to "In build".
 2. **Read the spec.** If it conflicts with the code or is ambiguous, raise a PO-nn `question` issue with options and a recommendation before building.
 3. **Build the deterministic parts first**, then AI on top. Migrations are additive with a tested rollback. Ownership: every query is scoped to the current user; another user's record → 404; add ownership-matrix test rows.
 4. **Test:** the spec's worked examples as tests, hand-calculated cases, edge cases, ownership rows, then **mutation checks** (break the logic on purpose; every break must be caught).
 5. **Log in `PROGRESS.md`** (template below) with the status "done, uncommitted".
 6. **Report to the owner** (template below) and wait. Don't commit without an explicit OK.
-7. **On OK:** commit, push, open the PR (template below, `Closes #task`; move the issue to "In review"), wait for green CI, and merge when the owner says so. Update the log entry to "merged", record the owner's approval line, and update `ARCHITECTURE.md` with what's now built.
-8. **Hand deviations back** to the Planner for the decision log (a comment on the spec issue, plus the progress log).
+7. **On OK:** commit, push (if the Builder can't push, it gives the exact push commands in Owner action needed), open the PR (template below, `Closes #task`; move the issue to "In review"), wait for green CI, and merge when the owner says so. Update the log entry to "merged", record the owner's approval line, and update `ARCHITECTURE.md` with what's now built. Leave each repo on `main` afterwards, or say which branch is checked out: the owner may be working in the same folder.
+8. **Hand deviations back** to the Planner for the decision log (a comment on the spec issue, plus the progress log). A decision the Builder proposed with options can be approved by the owner directly in the Builder chat; the Builder records it as `Approved (owner, date)`, and the owner re-uploads the changed docs to the Claude Project's knowledge so the Planner stays current.
 9. **Keep the issue's checklists current** (rules below), so the issue closes with every box ticked or explained.
 
 ### Issue checklists: the Builder keeps them current
@@ -336,7 +336,15 @@ The owner should never have to tick boxes or go looking for what needs them. The
   - CI green → when the PR's checks pass
   - owner items (understanding check, phone test, screenshots) → only after the owner has done them
 - **Owner-only items are asked for, never assumed.** Every report that needs something from the owner ends with an **Owner action needed** block (template below). When the owner replies, the Builder records it ("answered (owner, date)") and ticks the box.
-- **A box that can't be met** stays unticked, with a comment saying why and whether it's a deviation for the decision log.
+- **A box that can't be met** stays unticked, with a comment saying why and whether it's a deviation for the decision log. If the owner accepts it as is, tick it with "accepted as is (owner, date)" and create a follow-up issue in a later milestone for anything deferred.
+- **Each kind of box has its own proof:**
+
+  | Box | Proof in the comment |
+  |---|---|
+  | Tests / mutation checks | test file and name, the counts |
+  | Docs updated | the commit and the doc section |
+  | CI green | the CI run link or ID |
+  | Owner items | "answered / done (owner, date)", with anything corrected |
 - **Before asking to merge:** re-read the issue. Every box is ticked or explained. The merge request lists any exceptions, and only then does the PR say `Closes #n`.
 
 ### Owner action needed (end of any report that needs the owner)
@@ -382,6 +390,7 @@ e.g. `G2 (goal and debt maths): GoalCalculator and DebtCalculator`. The body cov
 ```
 ## TASK-ID (plain name)
 Implements <spec path §n> · Handoff #NN step n · Closes #<task issue>
+Needs <owner/other-repo#PR> (only when it depends on another repo's PR; that one merges first)
 
 ### What
 2–4 sentences, plain language.
@@ -412,6 +421,7 @@ Core files above, plus 3 questions the owner should be able to answer:
 1. …
 
 ### Screenshots (demo data only, for any PR that changes a screen)
+Two per row, each `<img src="…" width="250" alt="…">` with a one-line caption row under it; the recording's address on its own line (GitHub shows videos full width).
 | Screen / state | Before | After |
 |---|---|---|
 

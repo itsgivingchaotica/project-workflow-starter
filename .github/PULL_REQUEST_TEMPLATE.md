@@ -5,6 +5,7 @@ Docs PR (design stage): delete the build sections and keep "Docs PR" only.
 
 ## TASK-ID (plain name)
 Implements `<spec path §n>` · Handoff #NN step n · Closes #<task issue>
+Needs <owner/other-repo#PR> <!-- only if it depends on another repo's PR; delete otherwise -->
 
 ### What
 2–4 sentences, plain language.
@@ -36,8 +37,15 @@ Core files above, plus 3 questions the owner should be able to answer:
 1. …
 
 ### Screenshots (demo data only, for any PR that changes a screen)
-| Screen / state | Before | After |
-|---|---|---|
+<!-- Drop the files into a comment box (don't post it), copy each address into src. -->
+| Screen 1 | Screen 2 |
+|:---:|:---:|
+| <img src="URL" width="250" alt="…"> | <img src="URL" width="250" alt="…"> |
+| caption | caption |
+
+**Recording:** one line on what it shows.
+
+URL-of-recording-on-its-own-line
 
 ### Out of scope / follow-ups
 - … (#issue)

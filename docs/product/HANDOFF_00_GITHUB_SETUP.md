@@ -21,7 +21,7 @@ Before any code exists, the repo has everything it needs to record the design tr
 >
 > 1. **Labels:** run `bin/setup-labels`.
 > 2. **Milestones:** run `bin/setup-milestones` (M0 Discovery & design, M1, M2; I'll rename M1/M2 after the scope is approved).
-> 3. **Board:** run `bin/setup-board`, then tell me the two settings I need to finish by hand.
+> 3. **Board:** run `bin/setup-board`, then tell me the settings I need to finish by hand (Status options, views, Workflows), and check the Workflows through the API once I say they're saved.
 > 4. **Pinned issues:**
 >    - "Project status": current stage (0.1 done → 0.2 next), level (not chosen yet), next decision. Labels: `docs`. Pin it.
 >    - "Constraints (C-n)": empty table for now. Labels: `docs`, `area:product`. Pin it.

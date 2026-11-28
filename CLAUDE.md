@@ -17,7 +17,9 @@ You are the **Builder**. Follow the workflow in `.claude/skills/project-build-wo
 
 - **No commits, pushes, issues, labels or PRs without my explicit OK, each time.** Show me the plan or the list first.
 - Never print, commit or log secrets. No sensitive user content in logs or issues.
-- One task = one branch = one PR that closes its `task` issue. Branches: `feature/`, `fix/`, `chore/`, `docs/`.
+- One task = one issue = one branch = one PR that closes its issue, chores and docs included (create the issue first if there isn't one). Branches: `feature/`, `fix/`, `chore/`, `docs/`.
+- If you can't push, put the exact push commands in Owner action needed. After a merge, leave each repo on `main`, or tell me which branch is checked out.
+- If you propose a decision with options, I can approve it here; record it as `Approved (owner, date)` and remind me to re-upload the changed docs to the Claude Project.
 - Commit messages: `TASK-ID (plain name): what it does`. Write each ID's plain name the first time it appears.
 - Where a spec and the code disagree, stop and tell me before building. Real values win over examples.
 - Migrations are additive and reversible. No data rewrites without a backup, a before/after check and my approval.
