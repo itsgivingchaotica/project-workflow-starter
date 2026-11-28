@@ -323,6 +323,30 @@ For each task in the handoff's order:
 6. **Report to the owner** (template below) and wait. Don't commit without an explicit OK.
 7. **On OK:** commit, push, open the PR (template below, `Closes #task`; move the issue to "In review"), wait for green CI, and merge when the owner says so. Update the log entry to "merged", record the owner's approval line, and update `ARCHITECTURE.md` with what's now built.
 8. **Hand deviations back** to the Planner for the decision log (a comment on the spec issue, plus the progress log).
+9. **Keep the issue's checklists current** (rules below), so the issue closes with every box ticked or explained.
+
+### Issue checklists: the Builder keeps them current
+
+The owner should never have to tick boxes or go looking for what needs them. The Builder owns every checklist in a task issue: the task acceptance list and any older "Acceptance criteria" list.
+
+- **Tick as soon as it's true, with proof.** Tick a box the moment it's verified, and add a one-line comment on the issue with the evidence (test file and name, CI run link, commit, doc section). Never tick something that isn't true.
+- **When each box gets ticked:**
+  - spec worked examples, ownership rows, mutation checks, AI fallbacks → when the tests and mutation checks pass (step 4)
+  - `ARCHITECTURE.md` / `PROGRESS.md` updated → when those edits are made
+  - CI green → when the PR's checks pass
+  - owner items (understanding check, phone test, screenshots) → only after the owner has done them
+- **Owner-only items are asked for, never assumed.** Every report that needs something from the owner ends with an **Owner action needed** block (template below). When the owner replies, the Builder records it ("answered (owner, date)") and ticks the box.
+- **A box that can't be met** stays unticked, with a comment saying why and whether it's a deviation for the decision log.
+- **Before asking to merge:** re-read the issue. Every box is ticked or explained. The merge request lists any exceptions, and only then does the PR say `Closes #n`.
+
+### Owner action needed (end of any report that needs the owner)
+
+```
+**Owner action needed**
+1. <What to do> — <where: file, PR, phone> — <what to reply, e.g. "your 3 answers" or "OK to commit">
+2. …
+I'll tick on the issue once you reply: <the boxes this unlocks>.
+```
 
 ### Commit message
 
@@ -351,6 +375,7 @@ e.g. `G2 (goal and debt maths): GoalCalculator and DebtCalculator`. The body cov
 4. **Understanding check:** the 2–3 files that hold the core logic, a plain-language walkthrough, and 3 questions the owner should be able to answer. The owner reads those files before approving.
 5. Exact manual test steps (device/browser), including demo-data commands.
 6. Open PO-nn questions and the decision needed to commit.
+7. Which issue boxes are now ticked (with proof), and the **Owner action needed** block for the rest.
 
 ### Pull request description (`.github/PULL_REQUEST_TEMPLATE.md`)
 
