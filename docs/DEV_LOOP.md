@@ -10,19 +10,19 @@ One task = one issue = one branch = one PR. Green steps are yours; the rest are 
 
 ```mermaid
 flowchart TD
-    A[1. Pick the task<br/>board: Ready → In build] --> B[2. Branch from fresh main]
-    B --> C{3. Read the spec<br/>conflict with code?}
-    C -- yes --> Q[/Question to you/] --> C
-    C -- no --> D[4. Build and test<br/>tick issue boxes with proof]
-    D --> E[5. Report<br/>+ Owner action needed]
-    E --> F[[6. YOU: understand and approve<br/>"OK to commit"]]
-    F --> G[7. Commit and push]
-    G --> H[8. Open the PR<br/>board: In review · CI green]
-    H --> I[[9. YOU: phone test<br/>screenshots + recording]]
-    I --> J{10. Every box ticked<br/>or explained?}
+    A["1 · Pick the task<br/>board: Ready → In build"] --> B["2 · Branch from fresh main"]
+    B --> C{"3 · Read the spec<br/>conflict with code?"}
+    C -- yes --> Q[/"Question to you"/] --> C
+    C -- no --> D["4 · Build and test<br/>tick issue boxes with proof"]
+    D --> E["5 · Report<br/>and Owner action needed"]
+    E --> F[["6 · YOU: understand and approve<br/>reply: OK to commit"]]
+    F --> G["7 · Commit and push"]
+    G --> H["8 · Open the PR<br/>board: In review · CI green"]
+    H --> I[["9 · YOU: phone test<br/>screenshots and recording"]]
+    I --> J{"10 · Every box ticked<br/>or explained?"}
     J -- no --> E
-    J -- yes --> K[[11. YOU: merge<br/>chores · server · client]]
-    K --> L[12. Wrap up<br/>issue closes · log · architecture · deviations to Planner]
+    J -- yes --> K[["11 · YOU: merge<br/>chores · server · client"]]
+    K --> L["12 · Wrap up<br/>issue closes · log · architecture · deviations to Planner"]
     L --> A
 
     classDef you fill:#b8f5d0,stroke:#111,color:#111;
