@@ -87,6 +87,7 @@ The Planner writes Handoff #00. The Builder (Claude Code, using `gh`) creates:
    - idea triage: `idea:core`, `idea:later`
    - area: `area:product`, `area:design`, `area:backend`, `area:client`, `area:infra`, `area:ai`
    - level: `level:L0` … `level:L4` (for items that only apply from a given level)
+   - These labels go on **PRs too**, not only issues: each PR gets the labels of the issue it closes (see "Labelling PRs" in Phase 3).
 3. **Milestones:** `M0 Discovery & design` (skip it with `--no-m0` when discovery happened before GitHub tracking), then `M1`, `M2`… from the scope. The script treats a milestone with the same code (M2…) as existing, so re-runs never duplicate.
 4. **A GitHub Project board** with a Status field: `Inbox → Shaping → Proposed → Approved → Ready for handoff → In build → In review → Done`, plus `Parked`. "In review" = PR open, waiting for the owner's check and merge. Views: "Design" (idea/decision/spec/screen) and "Build" (task/bug). **Workflows** (board ⋯ → Workflows; each needs "Save and turn on workflow"): Item closed → Done, Pull request merged → Done, Pull request linked to issue → In review, Item added to project → Inbox, Auto-add to project (filter `is:issue,pr is:open`, so issues created later, e.g. by the Planner, reach the board on their own). Leave Auto-close issue off: it closes issues when a card is dragged to Done, merged or not.
 5. **Pinned issues:** "Project status" (current stage, level, next decision) and "Constraints (C-n)".
@@ -107,7 +108,7 @@ If the Planner has a GitHub connector with write access, it may create issues di
 | 0.7 Client design | One `screen` issue per screen area with the mockup image attached; feasibility flags as comments or `question` issues | `docs/screens-<area>` (spec + `screens/*.png`) |
 | 0.8 Specs | One `spec` issue per spec (review checklist); on approval, the Builder creates its `task` issues | `docs/spec-<feature>` |
 
-**Approval = merge.** The owner approves a design doc by merging its docs PR. Merging closes the linked `decision`/`spec` issue (`Closes #n`), and the doc's status line records `Approved (owner, date) · PR #n`. A superseded decision gets a new issue that references the old one, and the old one is relabelled `status:superseded`.
+**Approval = merge.** The owner approves a design doc by merging its docs PR. Each docs PR is labelled `docs` plus the closed issue's type and `area:*` labels (e.g. `docs`, `decision`, `area:product`), with milestone M0. Merging closes the linked `decision`/`spec` issue (`Closes #n`), and the doc's status line records `Approved (owner, date) · PR #n`. A superseded decision gets a new issue that references the old one, and the old one is relabelled `status:superseded`.
 
 **Traceability rule:** every doc header carries its issue number; every issue links its doc path; every `task` issue links its spec, its parent `feature` and the ideas it came from.
 
@@ -323,9 +324,21 @@ For each task in the handoff's order:
 4. **Test:** the spec's worked examples as tests, hand-calculated cases, edge cases, ownership rows, then **mutation checks** (break the logic on purpose; every break must be caught).
 5. **Log in `PROGRESS.md`** (template below) with the status "done, uncommitted".
 6. **Report to the owner** (template below) and wait. Don't commit without an explicit OK.
-7. **On OK:** commit, push (if the Builder can't push, it gives the exact push commands in Owner action needed), open the PR (template below, `Closes #task`; move the issue to "In review"), wait for green CI, and merge when the owner says so. Update the log entry to "merged", record the owner's approval line, and update `ARCHITECTURE.md` with what's now built. Leave each repo on `main` afterwards, or say which branch is checked out: the owner may be working in the same folder.
+7. **On OK:** commit, push (if the Builder can't push, it gives the exact push commands in Owner action needed), open the PR (template below, `Closes #task`, labelled like its issue (see "Labelling PRs" below); move the issue to "In review"), wait for green CI, and merge when the owner says so. Update the log entry to "merged", record the owner's approval line, and update `ARCHITECTURE.md` with what's now built. Leave each repo on `main` afterwards, or say which branch is checked out: the owner may be working in the same folder.
 8. **Hand deviations back** to the Planner for the decision log (a comment on the spec issue, plus the progress log). A decision the Builder proposed with options can be approved by the owner directly in the Builder chat; the Builder records it as `Approved (owner, date)`, and the owner re-uploads the changed docs to the Claude Project's knowledge so the Planner stays current.
 9. **Keep the issue's checklists current** (rules below), so the issue closes with every box ticked or explained.
+
+### Labelling PRs: the Builder labels every PR it opens
+
+Issues aren't the only thing that gets labels. Every PR the Builder opens, build or docs, chore or fix, carries labels from the moment it's created, so the board's Build and Design views and label filters show PRs as well as issues.
+
+- **Copy the closed issue's labels:** its type (`task`, `bug`, `decision`, `spec`, `screen`, `feature`, `tech-debt`, `docs`…), every `area:*` and any `level:*`. A PR that closes several issues gets all of their labels.
+- **Don't copy issue-state labels:** `status:*` and `idea:*` describe where an issue is in triage, not the PR.
+- **Docs PRs** also get `docs`. A PR with no issue to copy from (rare: every PR should close one) gets its type and area labels chosen the same way an issue's would be.
+- **Same milestone** as the issue it closes.
+- **How:** pass them when creating the PR (`gh pr create --label task --label area:backend --milestone M1 …`). If that isn't available, add them right after creating it: `gh pr edit <n> --add-label …`, or the REST API, which treats a PR as an issue (`gh api repos/<owner>/<repo>/issues/<n>/labels -f "labels[]=task" -f "labels[]=area:backend"`, and `-X PATCH repos/<owner>/<repo>/issues/<n> -F milestone=<number>`).
+- **Check before asking to merge:** the PR's labels and milestone match its issue's. A label that doesn't exist yet means `bin/setup-labels` hasn't been run or the label set changed; propose the label to the owner rather than inventing one.
+- Labels are covered by the owner's OK to open the PR; the PR plan in the report lists the labels it will get.
 
 ### Issue checklists: the Builder keeps them current
 
@@ -347,7 +360,7 @@ The owner should never have to tick boxes or go looking for what needs them. The
   | Docs updated | the commit and the doc section |
   | CI green | the CI run link or ID |
   | Owner items | "answered / done (owner, date)", with anything corrected |
-- **Before asking to merge:** re-read the issue. Every box is ticked or explained. The merge request lists any exceptions, and only then does the PR say `Closes #n`.
+- **Before asking to merge:** re-read the issue. Every box is ticked or explained, and the PR carries the issue's labels and milestone. The merge request lists any exceptions, and only then does the PR say `Closes #n`.
 
 ### Owner action needed (end of any report that needs the owner)
 
@@ -384,7 +397,7 @@ e.g. `G2 (goal and debt maths): GoalCalculator and DebtCalculator`. The body cov
 3. Test counts, type-check count, mutation checks.
 4. **Understanding check:** the 2–3 files that hold the core logic, a plain-language walkthrough, and 3 questions the owner should be able to answer. The owner reads those files before approving.
 5. Exact manual test steps for each target platform (phone and/or browser), including demo-data commands.
-6. Open PO-nn questions and the decision needed to commit.
+6. Open PO-nn questions and the decision needed to commit, plus the PR it will open on OK (branch, title, `Closes #n`, labels, milestone).
 7. Which issue boxes are now ticked (with proof), and the **Owner action needed** block for the rest.
 
 ### Pull request description (`.github/PULL_REQUEST_TEMPLATE.md`)
@@ -433,6 +446,8 @@ Two per row, each `<img src="…" width="250" alt="…">` with a one-line captio
 
 Docs PRs use a short form: doc(s) changed · stage · issues closed · what the owner is approving.
 
+The template can't set labels; the Builder sets them when it opens the PR (see "Labelling PRs").
+
 ### task.yml (one per task ID)
 
 ```
@@ -480,7 +495,7 @@ The rule: **keep what exists and adapt; never duplicate.** Before creating anyth
 - **IDs and docs:** keep existing ID schemes, doc names and handoff names. The ambition level becomes the next free D-0nn if D-001 is taken. Add the new ID families to the glossary.
 - **Milestones:** rename the existing ones rather than creating new ones, so issues and PRs stay attached. Run `bin/setup-milestones --no-m0` if discovery happened before GitHub tracking (or create M0 and close it with a note).
 - **Board:** keep an existing board and its columns if it already has "In build" and "In review" equivalents; add the Design and Build views.
-- **Issues:** convert existing open issues (add labels, the Traceability block and the Acceptance checklist) instead of creating duplicates. Don't backfill issues for merged work.
+- **Issues:** convert existing open issues (add labels, the Traceability block and the Acceptance checklist) instead of creating duplicates. Label open PRs the same way, from the issue each one closes. Don't backfill issues for merged work.
 - **Templates and `CLAUDE.md`:** copy them, then add the project's own existing rules to `CLAUDE.md` and any project-specific PR sections.
 - **CI:** keep the existing CI. Run `bin/check-docs` once and fix what it reports in the same chore PR before adding it to CI.
 - **Order:** commit or stash in-progress work first, so the adoption branch starts from a clean `main`.

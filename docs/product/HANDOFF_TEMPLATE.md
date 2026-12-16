@@ -17,7 +17,7 @@ One or two sentences, measurable.
 
 ## Prompt for Claude Code
 
-> **Context.** <What's done.> Ambition level: L<n> (D-001). Build in the order below, one PR per numbered step, each closing its task issue, with green CI and my explicit OK to commit. Specs: <paths>. Where a spec and the code disagree, tell me before building; real values win over examples.
+> **Context.** <What's done.> Ambition level: L<n> (D-001). Build in the order below, one PR per numbered step, each closing its task issue and carrying that issue's labels and milestone, with green CI and my explicit OK to commit. Specs: <paths>. Where a spec and the code disagree, tell me before building; real values win over examples.
 >
 > **Order (deterministic first, AI on top):**
 > 1. TASK-ID (plain name) #issue: scope, key rules, acceptance tests = spec §n examples

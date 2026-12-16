@@ -134,7 +134,7 @@ For every task, Claude Code builds it on its own branch and reports back. **Your
 1. Read the **understanding check**: open the 2–3 core files and answer the 3 questions.
 2. Do the manual test steps on each platform the project targets: your phone, the browser, or both.
 3. Decide on each spec deviation. Approve it, or ask for the spec to be followed.
-4. Say **"OK to commit"**. Claude Code commits, pushes and opens the PR.
+4. Say **"OK to commit"**. Claude Code commits, pushes and opens the PR, with the same labels and milestone as its issue.
 5. When CI is green, say **"merge"** (or merge it yourself).
 6. Copy the deviations into the Project chat, so the Planner can log them as decisions.
 

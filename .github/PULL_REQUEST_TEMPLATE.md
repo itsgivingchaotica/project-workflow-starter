@@ -1,6 +1,8 @@
 <!--
 Build PR: fill in every section.
 Docs PR (design stage): delete the build sections and keep "Docs PR" only.
+Labels: this template can't set them. Whoever opens the PR gives it the labels of the issue it
+closes (type, area:*, level:*; not status:* or idea:*) and the same milestone. Docs PRs also get "docs".
 -->
 
 ## TASK-ID (plain name)
