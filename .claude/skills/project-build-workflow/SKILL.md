@@ -193,17 +193,17 @@ The level sets the defaults for architecture, infrastructure, security, process 
 |---|---|---|---|---|---|
 | **L0 Portfolio / learning** | Owner + reviewers | Synthetic/demo only | One managed PaaS, one region, managed DB on a free/hobby tier, hosted auth | Clean repo, README, tests, CI, demo data + demo script, architecture doc, eval if AI, visible GitHub design trail | $0–20/mo |
 | **L1 Private beta** | Owner + <100 invited | Real but few | Same + error tracking, uptime check, automated backups with a restore test | Privacy basics, data export/delete, secrets management, staging DB or branch previews | $20–100/mo |
-| **L2 Public launch** | Up to ~10k | Real, public | Separate staging + prod, managed DB with point-in-time recovery, CDN for assets, background job queue | Privacy policy + terms, store listings, rate limits and cost caps, privacy-respecting analytics, support channel, incident checklist, accessibility pass | $100–1k/mo |
+| **L2 Public launch** | Up to ~10k | Real, public | Separate staging + prod, managed DB with point-in-time recovery, CDN for assets, background job queue | Privacy policy + terms, store listings (mobile) or domain, SEO and a browser support list (web), rate limits and cost caps, privacy-respecting analytics, support channel, incident checklist, accessibility pass | $100–1k/mo |
 | **L3 Growth / commercial** | 10k–1M | Sensitive at scale | Infrastructure as code, horizontal app scaling, caching, read replicas, observability (logs/metrics/traces), feature flags | SLOs + on-call, security review / pen test, compliance as the domain needs (PCI, HIPAA, SOC 2), payments, WCAG AA, i18n-ready strings | $1k+/mo |
 | **L4 Worldwide** | Millions, many countries | Regulated, regional | Multi-region, data residency per region, global CDN/edge, DR with stated RPO/RTO | GDPR/CCPA and local law, full localization (currency, dates, RTL), 24/7 support, security program | Varies |
 
-**Hard-to-reverse choices (decide at L0, sized for L+1):** ownership/tenancy model (user vs org), ID type (UUID vs integer), money (decimal, never float), time (stored in UTC, shown in the user's zone), auth provider, primary database, API style, where sensitive data lives, data residency if L3+ is plausible. Each gets its own `decision` issue.
+**Hard-to-reverse choices (decide at L0, sized for L+1):** platform target (mobile, web or both, and which comes first) and client stack (native, cross-platform, or responsive web / PWA), ownership/tenancy model (user vs org), ID type (UUID vs integer), money (decimal, never float), time (stored in UTC, shown in the user's zone), auth provider, primary database, API style, where sensitive data lives, data residency if L3+ is plausible. Each gets its own `decision` issue.
 
 **Process weight scales with the level.** At L0 the doc set stays light (brief + scope + decisions + specs), but issues, PR templates and CI still apply because they're part of the portfolio. From L2 up, add staging sign-off, release notes and a rollback plan for every release; public repos at L2+ should check nothing sensitive is in issues.
 
 ### 0.3 Constraints and possibilities inventory
 
-One table (`product/CONSTRAINTS.md`) covering: time and deadline · budget per month · owner's skills and what they want to learn · platforms (iOS/Android/web) · data sensitivity · external data sources and APIs (what they allow and cost) · AI use (model, cost cap, what it may decide) · legal/regulatory needs at this level · existing code to reuse. Each constraint gets an ID (C-n).
+One table (`product/CONSTRAINTS.md`) covering: time and deadline · budget per month · owner's skills and what they want to learn · platform target (mobile: iOS and/or Android; web: desktop and/or mobile browsers; or both, and which ships first) · data sensitivity · external data sources and APIs (what they allow and cost) · AI use (model, cost cap, what it may decide) · legal/regulatory needs at this level · existing code to reuse. Each constraint gets an ID (C-n).
 
 ### 0.4 Product brief and MVP scope
 
@@ -234,15 +234,17 @@ A one-page handoff from the backend shape to design (`product/DESIGN_INPUTS.md`)
 | Computed vs AI | Which content is exact (show it as fact) vs AI-made (label it, let the user override it) |
 | Errors and limits | Rate limits, cost caps and failure modes the UI must explain |
 | Possibilities | What the backend makes newly possible (projections, undo, history), so design can use it |
-| Level limits | e.g. L0: no push notifications, one currency; L2+: app store rules |
+| Platform | What each target platform can and can't do: mobile (push, camera, offline storage, store review) vs web (screen sizes, browser support, PWA install, SEO) |
+| Level limits | e.g. L0: no push notifications, one currency; L2+: app store rules (mobile) or SEO and browser support (web) |
 
 ### 0.7 Client design: product + visuals, bounded by the backend
 
 1. **Brand and visual direction** (tone, palette, type) on a design canvas; approved; a screenshot goes into `screens/`.
-2. **Screen inventory from user jobs:** each core job maps to the fewest screens that answer it; one `screen` issue per area.
-3. **Screen specs** (`SCREENS_<AREA>.md`), each listing: purpose; the data it shows → the endpoint/field that provides it; actions → the endpoint each one calls; all states (loading, empty, partial, error, offline, stale, AI-uncertain); copy and rounding.
-4. **Feasibility pass:** the Builder (or the Planner acting as architect) checks the mockups against the backend shape and flags anything that can't be computed, is too slow, or needs a new table. Each flag either changes the design or becomes a backend task. Record the outcome as a D-0nn that names the constraint that shaped it.
-5. Loop between 0.5 and 0.7 until screens and data model agree, then approve both by merging their docs PRs.
+2. **Platform layouts:** design for each target platform in the platform decision. Mobile: phone sizes and native patterns. Web: desktop and mobile browser widths. Both: say which screens differ by platform.
+3. **Screen inventory from user jobs:** each core job maps to the fewest screens that answer it; one `screen` issue per area.
+4. **Screen specs** (`SCREENS_<AREA>.md`), each listing: purpose; the data it shows → the endpoint/field that provides it; actions → the endpoint each one calls; all states (loading, empty, partial, error, offline, stale, AI-uncertain); copy and rounding.
+5. **Feasibility pass:** the Builder (or the Planner acting as architect) checks the mockups against the backend shape and flags anything that can't be computed, is too slow, or needs a new table. Each flag either changes the design or becomes a backend task. Record the outcome as a D-0nn that names the constraint that shaped it.
+6. Loop between 0.5 and 0.7 until screens and data model agree, then approve both by merging their docs PRs.
 
 ### 0.8 Specs, plan and first build handoff
 
@@ -334,7 +336,7 @@ The owner should never have to tick boxes or go looking for what needs them. The
   - spec worked examples, ownership rows, mutation checks, AI fallbacks → when the tests and mutation checks pass (step 4)
   - `ARCHITECTURE.md` / `PROGRESS.md` updated → when those edits are made
   - CI green → when the PR's checks pass
-  - owner items (understanding check, phone test, screenshots) → only after the owner has done them
+  - owner items (understanding check, device test, screenshots) → only after the owner has done them
 - **Owner-only items are asked for, never assumed.** Every report that needs something from the owner ends with an **Owner action needed** block (template below). When the owner replies, the Builder records it ("answered (owner, date)") and ticks the box.
 - **A box that can't be met** stays unticked, with a comment saying why and whether it's a deviation for the decision log. If the owner accepts it as is, tick it with "accepted as is (owner, date)" and create a follow-up issue in a later milestone for anything deferred.
 - **Each kind of box has its own proof:**
@@ -351,7 +353,7 @@ The owner should never have to tick boxes or go looking for what needs them. The
 
 ```
 **Owner action needed**
-1. <What to do> — <where: file, PR, phone> — <what to reply, e.g. "your 3 answers" or "OK to commit">
+1. <What to do> — <where: file, PR, phone, browser> — <what to reply, e.g. "your 3 answers" or "OK to commit">
 2. …
 I'll tick on the issue once you reply: <the boxes this unlocks>.
 ```
@@ -381,7 +383,7 @@ e.g. `G2 (goal and debt maths): GoalCalculator and DebtCalculator`. The body cov
 2. Spec deviations, numbered, each with its reason.
 3. Test counts, type-check count, mutation checks.
 4. **Understanding check:** the 2–3 files that hold the core logic, a plain-language walkthrough, and 3 questions the owner should be able to answer. The owner reads those files before approving.
-5. Exact manual test steps (device/browser), including demo-data commands.
+5. Exact manual test steps for each target platform (phone and/or browser), including demo-data commands.
 6. Open PO-nn questions and the decision needed to commit.
 7. Which issue boxes are now ticked (with proof), and the **Owner action needed** block for the rest.
 

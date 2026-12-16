@@ -12,6 +12,15 @@ The one job this area answers.
 
 ### 2.1 <Screen name>
 **Purpose:**
+**Platforms:** mobile / web / both. If both, note what differs (layout, navigation, gestures vs hover, keyboard).
+
+| Layout | What changes |
+|---|---|
+| Phone | |
+| Tablet / small browser | |
+| Desktop browser | |
+
+Delete the rows for platforms this project doesn't target.
 
 | Shown | Source (endpoint · field) | Rounding / format |
 |---|---|---|
