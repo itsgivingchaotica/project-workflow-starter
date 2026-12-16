@@ -27,7 +27,7 @@ Before any code exists, the repo has everything it needs to record the design tr
 >    - "Constraints (C-n)": empty table for now. Labels: `docs`, `area:product`. Pin it.
 > 5. **Idea issues:** for each I-nn in `docs/product/IDEA_CARD.md`, create an issue with the `idea` template's fields, labels `idea` plus `idea:core` / `idea:later` / `status:parked` / `status:dropped` to match its triage, and milestone M0. For a dropped idea, add the reason as a comment, then close the issue as "not planned".
 > 6. **Board:** add all of these issues to the board, with Status = Inbox (Approved for core ideas, Parked for parked ones).
-> 7. **Idea Card PR:** on branch `docs/idea-card`, fill the issue numbers into the Idea Card's table and set its status to `Approved (owner, <date>) · PR #<n>`. Run `bin/check-docs`. Commit as `Docs: Idea Card (stage 0.1)` (after my OK), push, and open a PR using the Docs PR section of the template.
+> 7. **Idea Card PR:** on branch `docs/idea-card`, fill the issue numbers into the Idea Card's table and set its status to `Approved (owner, <date>) · PR #<n>`. Run `bin/check-docs`. Commit as `Docs: Idea Card (stage 0.1)` (after my OK), push, and open a PR using the Docs PR section of the template, labelled `docs` and `area:product`, milestone M0. From now on, every PR you open gets labels and a milestone like its issue, not only the issues.
 > 8. **Report:** the label, milestone and issue counts, the board link, the PR link, and anything you couldn't do.
 >
 > Ground rules: nothing is created, committed or pushed without my OK; no secrets printed.
