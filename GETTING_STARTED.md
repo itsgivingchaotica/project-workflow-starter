@@ -58,7 +58,7 @@ Answer the questions until the Idea Card is right, then say **"Approved"**.
 1. On the template repo, click **Use this template → Create a new repository**.
    - Public or private? Public for a portfolio project (L0); private if you'll ever have real user data and aren't sure yet. You can change this later.
 2. Clone it, and put your Idea Card at `docs/product/IDEA_CARD.md`.
-3. Edit `CLAUDE.md`: fill in the project name and one-line pitch.
+3. Edit `CLAUDE.md`: fill in the project name, the one-line pitch, and the platform target (mobile, web or both).
 4. Replace this repo's `README.md` with a one-paragraph pitch plus `Status: discovery`.
 
 **Done when:** the repo exists with the Idea Card in it (not committed yet; Claude Code does that in Step 4).
@@ -87,7 +87,7 @@ Approve, then in **Claude Code**:
 **You:** merge the PR. Add `DESIGN_DECISIONS.md` and `IDEA_CARD.md` to the Project knowledge.
 
 ### Step 6. Constraints *(Claude Project)*
-> Stage 0.3 (constraints). Ask me about time, budget, skills, platforms, data sensitivity, outside APIs, AI use and legal needs. Then draft `CONSTRAINTS.md` with C-n IDs.
+> Stage 0.3 (constraints). Ask me about time, budget, skills, platform target (mobile, web or both, and which comes first), data sensitivity, outside APIs, AI use and legal needs. Then draft `CONSTRAINTS.md` with C-n IDs.
 
 Then Claude Code updates the pinned Constraints issue and opens PR `docs/constraints`. You merge it.
 
@@ -132,7 +132,7 @@ The whole loop on one page: [docs/DEV_LOOP.md](docs/DEV_LOOP.md) (print the PDF 
 
 For every task, Claude Code builds it on its own branch and reports back. **Your part each time:**
 1. Read the **understanding check**: open the 2–3 core files and answer the 3 questions.
-2. Do the manual test steps (on your phone or in the browser).
+2. Do the manual test steps on each platform the project targets: your phone, the browser, or both.
 3. Decide on each spec deviation. Approve it, or ask for the spec to be followed.
 4. Say **"OK to commit"**. Claude Code commits, pushes and opens the PR.
 5. When CI is green, say **"merge"** (or merge it yourself).

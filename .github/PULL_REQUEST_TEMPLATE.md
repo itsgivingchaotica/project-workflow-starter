@@ -34,9 +34,14 @@ Core files above, plus 3 questions the owner should be able to answer:
 3. …
 
 ### How to check manually
+<!-- One block per target platform; delete the ones this project doesn't have. -->
+**Mobile (device / simulator):**
 1. …
 
-### Screenshots (demo data only, for any PR that changes a screen)
+**Web (browser, with width):**
+1. …
+
+### Screenshots (demo data only, for any PR that changes a screen; each target platform)
 <!-- Drop the files into a comment box (don't post it), copy each address into src. -->
 | Screen 1 | Screen 2 |
 |:---:|:---:|

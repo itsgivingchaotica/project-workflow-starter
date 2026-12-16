@@ -8,7 +8,7 @@
 | C-1 | Time | Deadline, hours per week | |
 | C-2 | Budget | $ per month at this level | |
 | C-3 | Skills | What the owner knows, and wants to learn | |
-| C-4 | Platforms | iOS / Android / web | |
+| C-4 | Platform target | Mobile (iOS / Android), web (desktop / mobile browsers), or both; which ships first | Client stack, screen layouts, test devices, store vs web launch needs |
 | C-5 | Data sensitivity | What personal or regulated data is involved | |
 | C-6 | External data and APIs | What they allow, rate limits, cost | |
 | C-7 | AI use | Model, cost cap, what AI may decide | |

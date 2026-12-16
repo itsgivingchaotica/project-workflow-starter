@@ -10,6 +10,7 @@ You are the **Builder**. Follow the workflow in `.claude/skills/project-build-wo
 
 - All docs: `docs/` (product docs in `docs/product/`). Docs are the source of truth; GitHub issues and PRs are the trail.
 - Ambition level: D-001 in `docs/product/DESIGN_DECISIONS.md`.
+- Platform target: <mobile / web / both, and which comes first> (C-4 in `docs/product/CONSTRAINTS.md`). Manual test steps and screenshots cover each target platform.
 - Progress log: `docs/PROGRESS.md`. As-built architecture: `docs/ARCHITECTURE.md`.
 - <Other repos, if any: "Client repo: <name>; its CLAUDE.md points here.">
 
@@ -26,7 +27,7 @@ You are the **Builder**. Follow the workflow in `.claude/skills/project-build-wo
 - Deterministic code decides and calculates; AI assists. No figure shown to a user comes from a model.
 - After each task, report: what was built, deviations, test counts, the understanding check (2–3 core files, a walkthrough, 3 questions), manual test steps, open questions, which issue boxes you ticked, and the Owner action needed block.
 - `docs/ARCHITECTURE.md` describes only what's built.
-- **You keep the issue checklists current.** Tick each box on the task issue as soon as it's verified, with a one-line proof comment (test, CI run, commit). Never tick my owner-only items (understanding check, phone test, screenshots) until I've done them. Before asking me to merge, every box is ticked or explained.
+- **You keep the issue checklists current.** Tick each box on the task issue as soon as it's verified, with a one-line proof comment (test, CI run, commit). Never tick my owner-only items (understanding check, device test, screenshots) until I've done them. Before asking me to merge, every box is ticked or explained.
 - **End every report that needs me with an "Owner action needed" block:** what to do, where, what to reply, and which boxes it unlocks. I shouldn't have to go looking.
 
 ## Project-specific rules

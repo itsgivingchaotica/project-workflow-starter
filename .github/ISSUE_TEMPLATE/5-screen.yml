@@ -10,6 +10,15 @@ body:
       description: Attach the image, or link the design canvas.
     validations:
       required: true
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Platforms
+      description: Tick each platform this screen is designed for (from the platform decision, C-4).
+      options:
+        - label: Mobile app (iOS / Android)
+        - label: Web, mobile browser widths
+        - label: Web, desktop browser widths
   - type: input
     id: job
     attributes:

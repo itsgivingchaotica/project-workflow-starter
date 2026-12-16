@@ -14,4 +14,5 @@ What the client design must respect, and what it can take advantage of.
 | **Computed vs AI** | Exact content (show it as fact) vs AI-made content (label it, let the user override it) |
 | **Errors and limits** | Rate limits, cost caps and failure modes the UI must explain |
 | **Possibilities** | What the backend makes newly possible (projections, undo, history) |
-| **Level limits** | e.g. L0: no push notifications, one currency; L2+: app store rules |
+| **Platform** | What each target platform can and can't do: mobile (push, camera, offline storage, store review) vs web (screen sizes, browser support, PWA install, SEO) |
+| **Level limits** | e.g. L0: no push notifications, one currency; L2+: app store rules (mobile) or SEO and browser support (web) |

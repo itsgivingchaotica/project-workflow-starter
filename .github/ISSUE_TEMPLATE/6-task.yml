@@ -44,6 +44,7 @@ body:
         - label: Mutation checks all caught
         - label: CI green
         - label: Understanding check answered by the owner
+        - label: Device test done by the owner on each target platform (phone and/or browser)
         - label: ARCHITECTURE.md and PROGRESS.md updated
   - type: input
     id: depends

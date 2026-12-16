@@ -18,7 +18,7 @@ flowchart TD
     E --> F[["6 · YOU: understand and approve<br/>reply: OK to commit"]]
     F --> G["7 · Commit and push"]
     G --> H["8 · Open the PR<br/>board: In review · CI green"]
-    H --> I[["9 · YOU: phone test<br/>screenshots and recording"]]
+    H --> I[["9 · YOU: device test<br/>screenshots and recording"]]
     I --> J{"10 · Every box ticked<br/>or explained?"}
     J -- no --> E
     J -- yes --> K[["11 · YOU: merge<br/>chores · server · client"]]
@@ -41,7 +41,7 @@ flowchart TD
 | 6 | **You** | Understand and approve | Read the 2–3 core files, answer the 3 questions, decide each deviation. Reply "OK to commit". |
 | 7 | Claude Code | Commit and push | `TASK-ID (plain name): what it does`. You run the push if asked. |
 | 8 | Claude Code | Open the PR | Template, `Closes #n`, labels, milestone. Board → In review. CI green. |
-| 9 | **You** | Phone test | Follow the PR's steps on demo data. Add screenshots and the recording. |
+| 9 | **You** | Device test | Follow the PR's steps on demo data, on each target platform (phone and/or browser). Add screenshots and the recording. |
 | 10 | Claude Code | Every box ticked? | Each issue box ticked or explained. Anything left is in Owner action needed. |
 | 11 | **You** | Merge | Chores first, server before client. Delete the branch. |
 | 12 | Claude Code | Wrap up | Issue closes. Log "merged", architecture updated, deviations to the Planner. |
