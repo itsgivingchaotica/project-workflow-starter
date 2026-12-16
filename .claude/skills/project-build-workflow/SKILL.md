@@ -82,7 +82,7 @@ The Planner writes Handoff #00. The Builder (Claude Code, using `gh`) creates:
 
 1. **Issue templates** (`.github/ISSUE_TEMPLATE/*.yml`), as below.
 2. **Labels** via `gh label create`:
-   - type: `idea`, `decision`, `question`, `spec`, `screen`, `feature`, `task`, `bug`, `tech-debt`, `docs`
+   - type: `idea`, `decision`, `question`, `spec`, `screen`, `feature`, `task`, `fix`, `chore`, `bug`, `tech-debt`, `docs`
    - status: `status:inbox`, `status:shaping`, `status:proposed`, `status:approved`, `status:parked`, `status:dropped`, `status:superseded`
    - idea triage: `idea:core`, `idea:later`
    - area: `area:product`, `area:design`, `area:backend`, `area:client`, `area:infra`, `area:ai`
@@ -332,7 +332,7 @@ For each task in the handoff's order:
 
 Issues aren't the only thing that gets labels. Every PR the Builder opens, build or docs, chore or fix, carries labels from the moment it's created, so the board's Build and Design views and label filters show PRs as well as issues.
 
-- **Copy the closed issue's labels:** its type (`task`, `bug`, `decision`, `spec`, `screen`, `feature`, `tech-debt`, `docs`…), every `area:*` and any `level:*`. A PR that closes several issues gets all of their labels.
+- **Copy the closed issue's labels:** its type (`task`, `fix`, `chore`, `bug`, `decision`, `spec`, `screen`, `feature`, `tech-debt`, `docs`…), every `area:*` and any `level:*`. A PR that closes several issues gets all of their labels.
 - **Don't copy issue-state labels:** `status:*` and `idea:*` describe where an issue is in triage, not the PR.
 - **Docs PRs** also get `docs`. A PR with no issue to copy from (rare: every PR should close one) gets its type and area labels chosen the same way an issue's would be.
 - **Same milestone** as the issue it closes.
@@ -452,7 +452,7 @@ The template can't set labels; the Builder sets them when it opens the PR (see "
 
 ```
 Title: TASK-ID (plain name)
-Labels: task, milestone (M1/M2), area:*, type (feature/fix/chore)
+Labels: task, milestone (M1/M2), area:*, plus `fix` / `chore` / `docs` for that task type (feature work adds none: `feature` is the P-n parent)
 Spec: docs/product/SPEC_X.md §n · Parent: P-n #   Ideas: I-nn · Handoff: #NN step n · Decisions: D-0nn
 Goal: one sentence
 Acceptance:

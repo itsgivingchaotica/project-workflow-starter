@@ -26,6 +26,7 @@ body:
     id: type
     attributes:
       label: Type
+      description: The Builder adds the matching label (fix, chore or docs). Feature work adds none; the feature label is for P-n parent issues.
       options:
         - feature
         - fix
