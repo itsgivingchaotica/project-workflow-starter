@@ -17,6 +17,8 @@
 #        Item closed → Done          Pull request merged → Done
 #        Pull request linked to issue → In review
 #        Item added to project → Inbox
+#        Auto-add to project → filter: is:issue,pr is:open (this repo)
+#          Without it, issues created later (e.g. by the Planner) never reach the board.
 #      Leave "Auto-close issue" off: it closes issues when a card is dragged to Done.
 set -euo pipefail
 
