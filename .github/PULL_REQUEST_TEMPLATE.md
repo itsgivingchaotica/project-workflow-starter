@@ -60,5 +60,5 @@ URL-of-recording-on-its-own-line
 ## Docs PR
 - **Doc(s):** `docs/product/…`
 - **Stage:** 0.n (plain name)
-- **Closes:** #…
+- Closes #…  <!-- keep it plain: GitHub ignores "Closes" inside bold, so the issue wouldn't close on merge -->
 - **What you're approving by merging:** …
