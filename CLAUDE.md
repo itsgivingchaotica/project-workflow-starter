@@ -20,6 +20,8 @@ You are the **Builder**. Follow the workflow in `.claude/skills/project-build-wo
 - Never print, commit or log secrets. No sensitive user content in logs or issues.
 - One task = one issue = one branch = one PR that closes its issue, chores and docs included (create the issue first if there isn't one). Branches: `feature/`, `fix/`, `chore/`, `docs/`.
 - **Label every PR you open, not just issues:** give it the labels of the issue it closes (type, `area:*`, `level:*`; not `status:*` or `idea:*`) and the same milestone. A docs PR also gets `docs`.
+- **Every issue and PR gets a milestone when it's created.** Design and docs stages: M0. Build tasks: the milestone of their feature (M1, M2…). A PR takes the milestone of the issue it closes; the `PR milestone` check fails a PR without one, and the branch rules on `main` must require that check. The only exceptions: the pinned status and constraints issues, and ideas triaged `idea:later`, which wait in the backlog.
+- **Releases:** when a milestone's last issue closes, close the milestone, tag `main` as the next version (M1 = `v0.1.0`, M2 = `v0.2.0`…; M0 gets none) and publish a GitHub release with what shipped and known issues. Show me the notes first; tag and publish only on my OK.
 - If you can't push, put the exact push commands in Owner action needed. After a merge, leave each repo on `main`, or tell me which branch is checked out.
 - If you propose a decision with options, I can approve it here; record it as `Approved (owner, date)` and remind me to re-upload the changed docs to the Claude Project.
 - Commit messages: `TASK-ID (plain name): what it does`. Write each ID's plain name the first time it appears.

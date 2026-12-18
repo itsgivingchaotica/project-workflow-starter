@@ -335,7 +335,7 @@ Issues aren't the only thing that gets labels. Every PR the Builder opens, build
 - **Copy the closed issue's labels:** its type (`task`, `fix`, `chore`, `bug`, `decision`, `spec`, `screen`, `feature`, `tech-debt`, `docs`…), every `area:*` and any `level:*`. A PR that closes several issues gets all of their labels.
 - **Don't copy issue-state labels:** `status:*` and `idea:*` describe where an issue is in triage, not the PR.
 - **Docs PRs** also get `docs`. A PR with no issue to copy from (rare: every PR should close one) gets its type and area labels chosen the same way an issue's would be.
-- **Same milestone** as the issue it closes.
+- **Same milestone** as the issue it closes. Every issue and PR gets a milestone when it's created (exceptions: the pinned status and constraints issues, and `idea:later` ideas in the backlog). `.github/workflows/pr-milestone.yml` fails a PR without one; make it a required check in the branch rules on `main`.
 - **How:** pass them when creating the PR (`gh pr create --label task --label area:backend --milestone M1 …`). If that isn't available, add them right after creating it: `gh pr edit <n> --add-label …`, or the REST API, which treats a PR as an issue (`gh api repos/<owner>/<repo>/issues/<n>/labels -f "labels[]=task" -f "labels[]=area:backend"`, and `-X PATCH repos/<owner>/<repo>/issues/<n> -F milestone=<number>`).
 - **Check before asking to merge:** the PR's labels and milestone match its issue's. A label that doesn't exist yet means `bin/setup-labels` hasn't been run or the label set changed; propose the label to the owner rather than inventing one.
 - Labels are covered by the owner's OK to open the PR; the PR plan in the report lists the labels it will get.
@@ -486,6 +486,7 @@ What happens · What should happen (spec §) · Steps (synthetic data only) · S
 - An audit script that computes the same figures through every surface and fails if any differ.
 - Fill the README with as-built facts, the level, and links to the design trail (Idea Card, decisions, specs, board); write a demo script.
 - Close the GitHub milestone; move `later` ideas into the next milestone or leave them parked.
+- Release: tag `main` as the next version (M1 = `v0.1.0`, M2 = `v0.2.0`…; M0 gets none) and publish a GitHub release with what shipped and known issues. The owner sees the notes first; tag and publish only on their OK.
 - Planner updates the decision log, glossary and scope, and writes the next handoff.
 
 ## Adopting this workflow in an existing project
