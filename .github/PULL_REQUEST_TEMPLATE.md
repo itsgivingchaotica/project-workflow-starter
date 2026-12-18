@@ -3,10 +3,12 @@ Build PR: fill in every section.
 Docs PR (design stage): delete the build sections and keep "Docs PR" only.
 Labels: this template can't set them. Whoever opens the PR gives it the labels of the issue it
 closes (type, area:*, level:*; not status:* or idea:*) and the same milestone. Docs PRs also get "docs".
+Milestone: every PR needs one (the PR milestone check fails without it).
 -->
 
 ## TASK-ID (plain name)
 Implements `<spec path §n>` · Handoff #NN step n · Closes #<task issue>
+Milestone: <same as the issue this PR closes>  <!-- set it on the PR too; the PR milestone check fails without one -->
 Needs <owner/other-repo#PR> <!-- only if it depends on another repo's PR; delete otherwise -->
 
 ### What
@@ -62,5 +64,6 @@ URL-of-recording-on-its-own-line
 ## Docs PR
 - **Doc(s):** `docs/product/…`
 - **Stage:** 0.n (plain name)
+- **Milestone:** M0 (or the milestone of the issue this closes)
 - Closes #…  <!-- keep it plain: GitHub ignores "Closes" inside bold, so the issue wouldn't close on merge -->
 - **What you're approving by merging:** …

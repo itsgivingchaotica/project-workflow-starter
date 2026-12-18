@@ -1,0 +1,28 @@
+# Fails a pull request that has no milestone (CLAUDE.md ground rule).
+# Make "PR milestone / milestone" a required check in the branch rules on main,
+# or the check reports but doesn't block a merge.
+name: PR milestone
+
+on:
+  pull_request:
+    types: [opened, reopened, edited, synchronize, milestoned, demilestoned]
+
+permissions:
+  contents: read
+
+jobs:
+  milestone:
+    # Skipped in the template repo itself, which has no milestones; runs in every copy.
+    if: ${{ !github.event.repository.is_template }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check the PR has a milestone
+        env:
+          MILESTONE: ${{ github.event.pull_request.milestone.title }}
+        run: |
+          if [ -z "$MILESTONE" ]; then
+            echo "::error::This PR has no milestone. Set it to the milestone of the issue it closes."
+            exit 1
+          fi
+          echo "Milestone: $MILESTONE"
