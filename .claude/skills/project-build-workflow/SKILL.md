@@ -327,6 +327,7 @@ For each task in the handoff's order:
 7. **On OK:** commit, push (if the Builder can't push, it gives the exact push commands in Owner action needed), open the PR (template below, `Closes #task`, labelled like its issue (see "Labelling PRs" below); move the issue to "In review"), wait for green CI, and merge when the owner says so. Update the log entry to "merged", record the owner's approval line, and update `ARCHITECTURE.md` with what's now built. Leave each repo on `main` afterwards, or say which branch is checked out: the owner may be working in the same folder.
 8. **Hand deviations back** to the Planner for the decision log (a comment on the spec issue, plus the progress log). A decision the Builder proposed with options can be approved by the owner directly in the Builder chat; the Builder records it as `Approved (owner, date)`, and the owner re-uploads the changed docs to the Claude Project's knowledge so the Planner stays current.
 9. **Keep the issue's checklists current** (rules below), so the issue closes with every box ticked or explained.
+10. **The issue is marked completed when its PR merges.** The PR body's plain `Closes #n` line does it: GitHub closes the issue as completed the moment the PR merges into the default branch, and the board's "Item closed → Done" workflow moves the card. The keyword must be plain text: `**Closes:** #n`, `Closes: #n` in bold, or `Closes #n` in backticks doesn't link, and the issue stays open after the merge. Before asking to merge, check the PR's Development panel lists the issue (or `gh api repos/<owner>/<repo>/issues/<n>/timeline` shows a `connected`/cross-reference event). Don't close a task issue by hand while its PR is open; if an issue is still open after its PR merged, close it as completed with a comment linking the PR, and fix the PR body.
 
 ### Labelling PRs: the Builder labels every PR it opens
 
@@ -404,7 +405,8 @@ e.g. `G2 (goal and debt maths): GoalCalculator and DebtCalculator`. The body cov
 
 ```
 ## TASK-ID (plain name)
-Implements <spec path §n> · Handoff #NN step n · Closes #<task issue>
+Implements <spec path §n> · Handoff #NN step n
+Closes #<task issue>   (plain text, one line per issue; marks it completed on merge)
 Needs <owner/other-repo#PR> (only when it depends on another repo's PR; that one merges first)
 
 ### What

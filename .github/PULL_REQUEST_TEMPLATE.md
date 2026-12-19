@@ -7,7 +7,8 @@ Milestone: every PR needs one (the PR milestone check fails without it).
 -->
 
 ## TASK-ID (plain name)
-Implements `<spec path §n>` · Handoff #NN step n · Closes #<task issue>
+Implements `<spec path §n>` · Handoff #NN step n
+Closes #<task issue>  <!-- plain text, one line per issue: GitHub marks the issue completed when this PR merges. Not bold, not in backticks. -->
 Milestone: <same as the issue this PR closes>  <!-- set it on the PR too; the PR milestone check fails without one -->
 Needs <owner/other-repo#PR> <!-- only if it depends on another repo's PR; delete otherwise -->
 
@@ -65,5 +66,5 @@ URL-of-recording-on-its-own-line
 - **Doc(s):** `docs/product/…`
 - **Stage:** 0.n (plain name)
 - **Milestone:** M0 (or the milestone of the issue this closes)
-- Closes #…  <!-- keep it plain: GitHub ignores "Closes" inside bold, so the issue wouldn't close on merge -->
+- Closes #…  <!-- keep it plain: GitHub ignores "Closes" inside bold, so the issue wouldn't be marked completed on merge -->
 - **What you're approving by merging:** …
