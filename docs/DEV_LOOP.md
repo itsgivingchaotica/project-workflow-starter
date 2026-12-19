@@ -40,11 +40,11 @@ flowchart TD
 | 5 | Claude Code | Report | Log "done, uncommitted". Deviations, tests, understanding check, Owner action needed. |
 | 6 | **You** | Understand and approve | Read the 2–3 core files, answer the 3 questions, decide each deviation. Reply "OK to commit". |
 | 7 | Claude Code | Commit and push | `TASK-ID (plain name): what it does`. You run the push if asked. |
-| 8 | Claude Code | Open the PR | Template, `Closes #n`, the issue's labels and milestone. Board → In review. CI green. |
+| 8 | Claude Code | Open the PR | Template, a plain `Closes #n` line (not bold), the issue's labels and milestone. Board → In review. CI green. |
 | 9 | **You** | Device test | Follow the PR's steps on demo data, on each target platform (phone and/or browser). Add screenshots and the recording. |
 | 10 | Claude Code | Every box ticked? | Each issue box ticked or explained. Anything left is in Owner action needed. |
 | 11 | **You** | Merge | Chores first, server before client. Delete the branch. |
-| 12 | Claude Code | Wrap up | Issue closes. Log "merged", architecture updated, deviations to the Planner. |
+| 12 | Claude Code | Wrap up | The merge marks the issue completed (via `Closes #n`); check it closed. Log "merged", architecture updated, deviations to the Planner. |
 
 **Words that move it forward:** "OK to commit" · "merge" · "stash it".
 **Never:** commit without the owner's OK · build past a spec conflict · real data in screenshots · secrets printed.
