@@ -22,7 +22,7 @@ flowchart TD
     I --> J{"10 · Every box ticked<br/>or explained?"}
     J -- no --> E
     J -- yes --> K[["11 · YOU: merge<br/>chores · server · client"]]
-    K --> L["12 · Wrap up<br/>issue closes · log · architecture · deviations to Planner"]
+    K --> L["12 · Wrap up<br/>issue closes · log · architecture · deviations to Planner · close feature if last"]
     L --> A
 
     classDef you fill:#b8f5d0,stroke:#111,color:#111;
@@ -44,7 +44,7 @@ flowchart TD
 | 9 | **You** | Device test | Follow the PR's steps on demo data, on each target platform (phone and/or browser). Add screenshots and the recording. |
 | 10 | Claude Code | Every box ticked? | Each issue box ticked or explained. Anything left is in Owner action needed. |
 | 11 | **You** | Merge | Chores first, server before client. Delete the branch. |
-| 12 | Claude Code | Wrap up | The merge marks the issue completed (via `Closes #n`); check it closed. Log "merged", architecture updated, deviations to the Planner. |
+| 12 | Claude Code | Wrap up | The merge marks the issue completed (via `Closes #n`); check it closed. Log "merged", architecture updated, deviations to the Planner. If it was the feature's last task, propose closing the feature and the ideas it completes. |
 
 **Words that move it forward:** "OK to commit" · "merge" · "stash it".
 **Never:** commit without the owner's OK · build past a spec conflict · real data in screenshots · secrets printed.

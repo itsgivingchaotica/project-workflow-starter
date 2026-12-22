@@ -327,7 +327,7 @@ For each task in the handoff's order:
 7. **On OK:** commit, push (if the Builder can't push, it gives the exact push commands in Owner action needed), open the PR (template below, `Closes #task`, labelled like its issue (see "Labelling PRs" below); move the issue to "In review"), wait for green CI, and merge when the owner says so. Update the log entry to "merged", record the owner's approval line, and update `ARCHITECTURE.md` with what's now built. Leave each repo on `main` afterwards, or say which branch is checked out: the owner may be working in the same folder.
 8. **Hand deviations back** to the Planner for the decision log (a comment on the spec issue, plus the progress log). A decision the Builder proposed with options can be approved by the owner directly in the Builder chat; the Builder records it as `Approved (owner, date)`, and the owner re-uploads the changed docs to the Claude Project's knowledge so the Planner stays current.
 9. **Keep the issue's checklists current** (rules below), so the issue closes with every box ticked or explained.
-10. **The issue is marked completed when its PR merges.** The PR body's plain `Closes #n` line does it: GitHub closes the issue as completed the moment the PR merges into the default branch, and the board's "Item closed → Done" workflow moves the card. The keyword must be plain text: `**Closes:** #n`, `Closes: #n` in bold, or `Closes #n` in backticks doesn't link, and the issue stays open after the merge. Before asking to merge, check the PR's Development panel lists the issue (or `gh api repos/<owner>/<repo>/issues/<n>/timeline` shows a `connected`/cross-reference event). Don't close a task issue by hand while its PR is open; if an issue is still open after its PR merged, close it as completed with a comment linking the PR, and fix the PR body.
+10. **The issue is marked completed when its PR merges.** The PR body's plain `Closes #n` line does it: GitHub closes the issue as completed the moment the PR merges into the default branch, and the board's "Item closed → Done" workflow moves the card. The keyword must be plain text: `**Closes:** #n`, `Closes: #n` in bold, or `Closes #n` in backticks doesn't link, and the issue stays open after the merge. Before asking to merge, check the PR's Development panel lists the issue (or `gh api repos/<owner>/<repo>/issues/<n>/timeline` shows a `connected`/cross-reference event). Don't close a task issue by hand while its PR is open; if an issue is still open after its PR merged, close it as completed with a comment linking the PR, and fix the PR body. Then check the parent. After the task issue closes, list its parent feature's sub-issues (`gh api repos/<owner>/<repo>/issues/<n>/sub_issues`, or the feature's task list). If every one is closed, propose closing the feature, and any ideas it completes, in the report (see "Closing feature and idea issues").
 
 ### Labelling PRs: the Builder labels every PR it opens
 
@@ -351,7 +351,7 @@ The owner should never have to tick boxes or go looking for what needs them. The
   - `ARCHITECTURE.md` / `PROGRESS.md` updated → when those edits are made
   - CI green → when the PR's checks pass
   - owner items (understanding check, device test, screenshots) → only after the owner has done them
-- **Owner-only items are asked for, never assumed.** Every report that needs something from the owner ends with an **Owner action needed** block (template below). When the owner replies, the Builder records it ("answered (owner, date)") and ticks the box.
+- **Owner-only items are asked for, never assumed, and never ticked by the owner.** Every report that needs something from the owner ends with an **Owner action needed** block (template below) that asks the owner to do the item, never to tick it. When the owner replies, the Builder records it ("answered (owner, date)") and ticks the box. If an answer is wrong, the Builder explains the right answer and ticks once the owner confirms they understand.
 - **A box that can't be met** stays unticked, with a comment saying why and whether it's a deviation for the decision log. If the owner accepts it as is, tick it with "accepted as is (owner, date)" and create a follow-up issue in a later milestone for anything deferred.
 - **Each kind of box has its own proof:**
 
@@ -363,6 +363,13 @@ The owner should never have to tick boxes or go looking for what needs them. The
   | Owner items | "answered / done (owner, date)", with anything corrected |
 - **Before asking to merge:** re-read the issue. Every box is ticked or explained, and the PR carries the issue's labels and milestone. The merge request lists any exceptions, and only then does the PR say `Closes #n`.
 
+### Closing feature and idea issues
+
+- **Features:** when a feature's last task merges, the Builder proposes closing the feature issue in that task's report. On the owner's OK, it closes it as completed, with a comment listing each task and its PR.
+- **Ideas:** the Builder proposes closing an idea issue once every feature that delivers it is closed. The idea's "Feeds" field and the feature's "Ideas" line say which features those are.
+- **Leftovers:** the closing comment names the issue that holds any part left for later. Search first, and open a new leftover issue only if none exists.
+- Closing needs the owner's OK each time, like every other issue change (standing rule 2).
+
 ### Owner action needed (end of any report that needs the owner)
 
 ```
@@ -371,6 +378,8 @@ The owner should never have to tick boxes or go looking for what needs them. The
 2. …
 I'll tick on the issue once you reply: <the boxes this unlocks>.
 ```
+
+Ask the owner to do things, never to tick boxes.
 
 ### Commit message
 
@@ -487,6 +496,7 @@ What happens · What should happen (spec §) · Steps (synthetic data only) · S
 - End-to-end check from a fresh database and demo reset, timed against the scope's target.
 - An audit script that computes the same figures through every surface and fails if any differ.
 - Fill the README with as-built facts, the level, and links to the design trail (Idea Card, decisions, specs, board); write a demo script.
+- Before closing the milestone, close or explain every feature (P-n) and idea (I-nn) issue whose work is done: closed with its task and PR list, or left open with a comment saying what's left and which issue holds it.
 - Close the GitHub milestone; move `later` ideas into the next milestone or leave them parked.
 - Release: tag `main` as the next version (M1 = `v0.1.0`, M2 = `v0.2.0`…; M0 gets none) and publish a GitHub release with what shipped and known issues. The owner sees the notes first; tag and publish only on their OK.
 - Planner updates the decision log, glossary and scope, and writes the next handoff.

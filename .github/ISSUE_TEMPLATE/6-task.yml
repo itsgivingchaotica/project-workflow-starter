@@ -38,7 +38,7 @@ body:
     id: acceptance
     attributes:
       label: Acceptance
-      description: The Builder ticks each box when it's verified, with a proof comment. Owner items are ticked after the owner does them.
+      description: The Builder ticks each box when it's verified, with a proof comment. The Builder ticks owner items too, once the owner has done them; the owner never ticks.
       options:
         - label: The spec's worked examples pass as tests
         - label: Ownership-matrix rows added
