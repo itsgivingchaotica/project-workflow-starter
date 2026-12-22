@@ -1,6 +1,7 @@
 # Fails a pull request that has no milestone (CLAUDE.md ground rule).
 # Make "PR milestone / milestone" a required check in the branch rules on main,
-# or the check reports but doesn't block a merge.
+# or the check reports but doesn't block a merge. If the plan has no branch rules
+# (private repos on GitHub Free), the Builder never asks to merge while it's red.
 name: PR milestone
 
 on:
