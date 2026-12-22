@@ -35,4 +35,4 @@ body:
     id: feeds
     attributes:
       label: Feeds
-      description: The feature (P-n), spec or screen issue this idea became part of.
+      description: The feature (P-n), spec or screen issue this idea became part of. The idea closes once every feature listed here is closed.
