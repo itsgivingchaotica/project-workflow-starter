@@ -169,7 +169,7 @@ Work through the stages in order. Each stage ends with a short owner approval, a
 ### Claude Project setup (once)
 
 - **Project instructions:** paste the Standing rules and "Follow project-build-workflow; you are the Planner."
-- **Project knowledge:** add each doc as it's approved. Re-upload after merges, because knowledge doesn't update itself. Keep a dated snapshot when docs move into the repo.
+- **Project knowledge:** add each doc as it's approved. After a merge, if the Planner can read `main`, tell it the PR merged. Otherwise, re-upload the changed docs, because knowledge doesn't update itself. Keep a dated snapshot when docs move into the repo.
 - **One conversation per stage or spec** keeps context clean. Open each with the pinned "Project status" issue text.
 
 ### 0.1 Idea intake (brain dump → Idea Card)
@@ -325,7 +325,7 @@ For each task in the handoff's order:
 5. **Log in `PROGRESS.md`** (template below) with the status "done, uncommitted".
 6. **Report to the owner** (template below) and wait. Don't commit without an explicit OK.
 7. **On OK:** commit, push (if the Builder can't push, it gives the exact push commands in Owner action needed), open the PR (template below, `Closes #task`, labelled like its issue (see "Labelling PRs" below); move the issue to "In review"), wait for green CI, and merge when the owner says so. Update the log entry to "merged", record the owner's approval line, and update `ARCHITECTURE.md` with what's now built. Leave each repo on `main` afterwards, or say which branch is checked out: the owner may be working in the same folder.
-8. **Hand deviations back** to the Planner for the decision log (a comment on the spec issue, plus the progress log). A decision the Builder proposed with options can be approved by the owner directly in the Builder chat; the Builder records it as `Approved (owner, date)`, and the owner re-uploads the changed docs to the Claude Project's knowledge so the Planner stays current.
+8. **Hand deviations back** to the Planner for the decision log (a comment on the spec issue, plus the progress log). A decision the Builder proposed with options can be approved by the owner directly in the Builder chat; the Builder records it as `Approved (owner, date)`, and, once the PR merges, the owner keeps the Planner current: if the Planner can read `main`, tell it the PR merged. Otherwise, re-upload the changed docs to the Claude Project's knowledge.
 9. **Keep the issue's checklists current** (rules below), so the issue closes with every box ticked or explained.
 10. **The issue is marked completed when its PR merges.** The PR body's plain `Closes #n` line does it: GitHub closes the issue as completed the moment the PR merges into the default branch, and the board's "Item closed → Done" workflow moves the card. The keyword must be plain text: `**Closes:** #n`, `Closes: #n` in bold, or `Closes #n` in backticks doesn't link, and the issue stays open after the merge. Before asking to merge, check the PR's Development panel lists the issue (or `gh api repos/<owner>/<repo>/issues/<n>/timeline` shows a `connected`/cross-reference event). Don't close a task issue by hand while its PR is open; if an issue is still open after its PR merged, close it as completed with a comment linking the PR, and fix the PR body. Then check the parent. After the task issue closes, list its parent feature's sub-issues (`gh api repos/<owner>/<repo>/issues/<n>/sub_issues`, or the feature's task list). If every one is closed, propose closing the feature, and any ideas it completes, in the report (see "Closing feature and idea issues").
 
@@ -336,7 +336,7 @@ Issues aren't the only thing that gets labels. Every PR the Builder opens, build
 - **Copy the closed issue's labels:** its type (`task`, `fix`, `chore`, `bug`, `decision`, `spec`, `screen`, `feature`, `tech-debt`, `docs`…), every `area:*` and any `level:*`. A PR that closes several issues gets all of their labels.
 - **Don't copy issue-state labels:** `status:*` and `idea:*` describe where an issue is in triage, not the PR.
 - **Docs PRs** also get `docs`. A PR with no issue to copy from (rare: every PR should close one) gets its type and area labels chosen the same way an issue's would be.
-- **Same milestone** as the issue it closes. Every issue and PR gets a milestone when it's created (exceptions: the pinned status and constraints issues, and `idea:later` ideas in the backlog). `.github/workflows/pr-milestone.yml` fails a PR without one; make it a required check in the branch rules on `main`.
+- **Same milestone** as the issue it closes. Every issue and PR gets a milestone when it's created (exceptions: the pinned status and constraints issues, and `idea:later` ideas in the backlog). `.github/workflows/pr-milestone.yml` fails a PR without one. Make it a required check in the branch rules on `main` if the repo's plan allows branch rules. If not, never ask to merge while it's red.
 - **How:** pass them when creating the PR (`gh pr create --label task --label area:backend --milestone M1 …`). If that isn't available, add them right after creating it: `gh pr edit <n> --add-label …`, or the REST API, which treats a PR as an issue (`gh api repos/<owner>/<repo>/issues/<n>/labels -f "labels[]=task" -f "labels[]=area:backend"`, and `-X PATCH repos/<owner>/<repo>/issues/<n> -F milestone=<number>`).
 - **Check before asking to merge:** the PR's labels and milestone match its issue's. A label that doesn't exist yet means `bin/setup-labels` hasn't been run or the label set changed; propose the label to the owner rather than inventing one.
 - Labels are covered by the owner's OK to open the PR; the PR plan in the report lists the labels it will get.
@@ -497,6 +497,7 @@ What happens · What should happen (spec §) · Steps (synthetic data only) · S
 - An audit script that computes the same figures through every surface and fails if any differ.
 - Fill the README with as-built facts, the level, and links to the design trail (Idea Card, decisions, specs, board); write a demo script.
 - Before closing the milestone, close or explain every feature (P-n) and idea (I-nn) issue whose work is done: closed with its task and PR list, or left open with a comment saying what's left and which issue holds it.
+- Move any feature or idea left open to the milestone that holds the rest of its work, or to the backlog, so this milestone can close.
 - Close the GitHub milestone; move `later` ideas into the next milestone or leave them parked.
 - Release: tag `main` as the next version (M1 = `v0.1.0`, M2 = `v0.2.0`…; M0 gets none) and publish a GitHub release with what shipped and known issues. The owner sees the notes first; tag and publish only on their OK.
 - Planner updates the decision log, glossary and scope, and writes the next handoff.

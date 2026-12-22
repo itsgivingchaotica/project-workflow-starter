@@ -150,7 +150,7 @@ Then the Planner writes the next handoff (M2).
 
 ## Part C — Habits that keep it working
 
-- **After every merged docs PR:** re-upload the changed doc to the Project knowledge. It doesn't update itself.
+- **After every merged docs PR:** if the Planner can read `main`, tell it the PR merged. Otherwise, re-upload the changed doc to the Project knowledge: it doesn't update itself.
 - **Start each Project chat** by pasting the pinned **Project status** issue text.
 - **One chat per stage or spec.** Long chats drift.
 - **Changing the workflow itself:** edit the saved skill first, then ask Claude Code to copy it into `.claude/skills/` in the template repo and in any active project (a small `chore/` PR each).
